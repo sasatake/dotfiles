@@ -1,0 +1,24 @@
+version: '3'
+
+tasks:
+  apply:
+    desc: Brewfile と home-manager を反映する (不足分の install のみ)
+    cmds:
+      - brew bundle --file=brew/Brewfile --no-upgrade
+      - home-manager switch --flake .#akirasatake -b backup
+
+  upgrade:
+    desc: Brewfile のパッケージを更新する (sudo を求められる場合あり)
+    cmds:
+      - brew bundle --file=brew/Brewfile
+
+  update:
+    desc: flake input を更新して反映する
+    cmds:
+      - nix flake update
+      - task: apply
+
+  dump:
+    desc: 現在の brew の状態を Brewfile に書き出す
+    cmds:
+      - brew bundle dump --file=brew/Brewfile --force
